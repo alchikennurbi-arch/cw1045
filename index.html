@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    .container h1 {
+      font-size: 10px;
+    }
+    .container div {
+      display: flex;
+      flex-direction: column;
+      padding: 10px;
+      background-color: white;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+  </style>
+  <body>
+    <div
+      style="
+        background-color: rgb(248, 129, 2);
+        height: auto;
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+      "
+    >
+      <div>
+        <input type="text" name="" id="inp" placeholder="Search food" />
+        <input type="text" name="" id="int" placeholder="Search a bank" />
+        <input type="text" name="" id="first" placeholder="Search a bank" />
+        <button id="btn">Click</button>
+      </div>
+      <div class="container"></div>
+    </div>
+    <script>
+      const inp = document.querySelector("#inp");
+      const int = document.querySelector("#int");
+      const container = document.querySelector(".container");
+      const btn = document.querySelector("#btn");
+      const first = document.querySelector("#first");
+      btn.addEventListener("click", async () => {
+        const foodValue = inp.value;
+        if (foodValue === "") {
+          alert("Write something");
+          return;
+        }
+        const bankValue = int.value;
+        const Facebook = first.value;
+        const URL = `https://www.givefood.org.uk/api/2/locations/search/?address=${foodValue}`;
+        const promise = await fetch(URL);
+        const data = await promise.json();
+        console.log(data);
+        container.innerHTML = "";
+        data.forEach((location) => {
+          const div = document.createElement("div");
+          div.innerHTML = `
+              <h2>${location.name}</h2>
+          <h1 >${location.address}</h1>
+          <h3>${location.distance_m}</h3>
+          <p>${location.foodbank.facebook_page}</p>
+    `;
+          container.appendChild(div);
+        });
+      });
+    </script>
+  </body>
+</html>
